@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+ * Risiti, on the Quality Care website template (one typeface family, generous space, quiet pages,
+ * light buttons). Colours: deep teal for trust and tax/money, a muted gold accent for the "official
+ * seal" feel that suits a compliance product. No green — that's reserved for Quality Care/NexaGen.
+ */
+@theme {
+  --font-serif: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif; /* headings, logo, labels */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif; /* body text */
+
+  --color-ink: #0a2e2a; /* headings, darkest text */
+  --color-night: #0a2420; /* dark bands */
+  --color-brand: #0f8a72; /* the accent: lines, icons */
+  --color-brand-600: #0c6f5c; /* accent for small text on light; ~6:1 on mist */
+  --color-brand-soft: #74e0c3; /* accent on dark bands */
+  --color-brand-100: #e3f7f1; /* light buttons and icon boxes */
+  --color-brand-200: #c8efe3; /* their hover */
+  --color-brand-800: #0a4a3d; /* text on brand-100/200: 8:1 or better */
+  --color-gold: #c9962f;
+  --color-gold-soft: #e9c77a;
+  --color-mist: #f7faf9; /* page background */
+  --color-paper: #eef5f2; /* alternate sections */
+  --color-slate: #27352f; /* body text */
+  --color-muted: #566862; /* secondary text; 5:1 on mist */
+  --color-line: #dbe8e3;
+
+  --shadow-soft: 0 1px 2px rgb(10 46 42 / 0.04), 0 12px 32px -14px rgb(10 46 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(10 46 42 / 0.05), 0 30px 60px -28px rgb(10 46 42 / 0.35);
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.9s var(--ease-luxe) both;
+  --animate-page: rise 0.45s var(--ease-luxe) both;
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes rise {
+    from { opacity: 0.01; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Slow zoom-out on hero/page-hero photos, borrowed from the NexaGen site (same template family). */
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@utility animate-kenburns { animation: kenburns 14s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-kenburns { animation: none; } }
+
+@layer base {
+  html {
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3rem; }
+}
+
+@utility eyebrow {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
+}
+
+/* The dark band behind page openings: soft teal/gold light, no photograph needed. */
+@utility band-night {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(70% 60% at 85% 0%, rgb(15 138 114 / 0.55), transparent),
+    radial-gradient(50% 50% at 0% 100%, rgb(201 150 47 / 0.22), transparent);
+}
+
+main:has(section.cta-band:last-of-type) + footer { margin-top: 0; }
+
+/* Scroll reveal: hidden only once JavaScript has marked the page (html.js), so content never stays
+   invisible if scripts fail. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-luxe), transform 0.8s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+@utility prose-risiti {
+  line-height: 1.75;
+  & > * + * { margin-top: 1rem; }
+  & ul { list-style: disc; padding-left: 1.25rem; }
+  & ul > li + li { margin-top: 0.4rem; }
+  & li::marker { color: var(--color-brand); }
+  & a { color: var(--color-brand-800); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(15 138 114 / 0.4); text-underline-offset: 3px; }
+  & a:hover { text-decoration-color: var(--color-brand); }
+  & strong { color: var(--color-ink); }
+}
+
+@utility card {
+  background-color: white;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgb(10 46 42 / 0.04), 0 10px 30px -12px rgb(10 46 42 / 0.14);
+}
